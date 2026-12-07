@@ -224,6 +224,8 @@ extension HTTP3ErrorCode: CustomStringConvertible {
     /// The registered name of the error code, or nil if the code is not registered.
     private var name: String? {
         switch self.rawValue {
+        case 0x33:
+            return "H3_DATAGRAM_ERROR"
         case 0x0100:
             return "H3_NO_ERROR"
         case 0x0101:

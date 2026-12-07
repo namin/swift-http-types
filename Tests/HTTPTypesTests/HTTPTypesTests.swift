@@ -426,6 +426,7 @@ extension HTTPField.Name {
         #expect("\(HTTP2ErrorCode.enhanceYourCalm)" == "ENHANCE_YOUR_CALM (0xb)")
         #expect(HTTP3ErrorCode.requestCancelled.description == "H3_REQUEST_CANCELLED (0x10c)")
         #expect(HTTP3ErrorCode.qpackDecompressionFailed.description == "QPACK_DECOMPRESSION_FAILED (0x200)")
+        #expect(HTTP3ErrorCode.datagramError.description == "H3_DATAGRAM_ERROR (0x33)")
 
         // Codes that are not registered render as a bare hexadecimal value.
         #expect(HTTP2ErrorCode(rawValue: 0x0e).description == "0xe")
