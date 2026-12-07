@@ -98,6 +98,16 @@ extension HTTPField.Name {
         #expect(response2.headerFields[.server] == "HTTPServer/1.0")
     }
 
+    @Test func reasonPhraseLegalization() {
+        // ASCII and ISO Latin-1 scalars are preserved.
+        #expect(HTTPResponse.Status(code: 200, reasonPhrase: "OK").reasonPhrase == "OK")
+        #expect(HTTPResponse.Status(code: 200, reasonPhrase: "Caf\u{00E9}").reasonPhrase == "Caf\u{00E9}")
+
+        // Non-ISO-Latin-1 scalars are consistently converted to spaces on both fast and slow paths.
+        #expect(HTTPResponse.Status(code: 200, reasonPhrase: "😀").reasonPhrase == " ")
+        #expect(HTTPResponse.Status(code: 200, reasonPhrase: "\n😀").reasonPhrase == "  ")
+    }
+
     @Test func comparison() {
         let fields1: HTTPFields = [
             .acceptEncoding: "br",
