@@ -177,6 +177,7 @@ public struct HTTPFields: Sendable {
         // place while new fields last, and the leftovers are collected for removal.
         while let index = existingIndex {
             if let field = newFieldIterator.next() {
+                precondition(!field.name.isPseudo, "Pseudo header field \"\(field.name)\" disallowed")
                 self._fields[index] = field
             } else {
                 toDelete.append(index)

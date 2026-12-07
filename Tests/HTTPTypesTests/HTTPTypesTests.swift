@@ -42,6 +42,16 @@ extension HTTPField.Name {
         #expect(fields[values: .acceptEncodingUpper].count == 3)
     }
 
+    #if compiler(>=6.2) && (os(macOS) || os(Linux))
+    @Test func setFieldsRejectsPseudoHeader() async {
+        await #expect(processExitsWith: .failure) {
+            var fields: HTTPFields = [.accept: "*/*"]
+            let pseudo = HTTPField.Name(parsed: ":status")!
+            fields[fields: .accept] = [HTTPField(name: pseudo, value: "200")]
+        }
+    }
+    #endif
+
     @Test func contains() {
         var fields = HTTPFields()
         fields[.acceptEncoding] = "gzip"
